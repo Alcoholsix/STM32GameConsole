@@ -1,0 +1,36 @@
+# Keil build output
+Objects/
+Listings/
+
+# Compiler intermediate files
+*.o
+*.d
+*.crf
+*.dep
+*.lnp
+*.iex
+*.htm
+
+# Build output
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+
+# Backup files
+*.bak
+*.orig
+*.tmp
+
+# User-specific Keil settings
+*.uvguix.*
+*.uvgui.*
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+.vscode/
+DevelopmentLog.txt
