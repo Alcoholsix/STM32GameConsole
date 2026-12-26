@@ -13,6 +13,12 @@ void Test(void)
 {
     static uint8_t Curr_Box = 0;        // 选中框状态机
     static uint8_t Prev_Box = 0;
+
+    // Test 页面，长按 Back 键，进入程序调度器
+    if(KEY_Check(KEY_Test, KEY_FLAG_LONG))
+    {
+        System_SetState(S_MainMenu);
+    }
     
     if (KEY_Check(KEY_Test, KEY_FLAG_SINGLE))
     {

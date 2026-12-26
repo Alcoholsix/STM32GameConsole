@@ -663,6 +663,21 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>SoftWare/Image</GroupName>
+          <Files>
+            <File>
+              <FileName>Image.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\SoftWare\Image\Image.c</FilePath>
+            </File>
+            <File>
+              <FileName>Image.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\SoftWare\Image\Image.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>SoftWare/Page</GroupName>
           <Files>
             <File>
