@@ -2,6 +2,7 @@
 #define __MAIN_MENU_H
 
 #include "stm32f10x.h"
+#include "main.h"
 
 void MenuPage_Init(void);
 void MenuPage_show(void);

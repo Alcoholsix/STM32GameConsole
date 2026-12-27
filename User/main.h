@@ -17,6 +17,8 @@ typedef enum
     S_Test = 21
 } System_State;
 
+extern uint8_t System_10msTimer;
+extern uint8_t System_100msTimer;
 extern uint8_t System_SecTimer;
 
 void System_SetState(System_State state);

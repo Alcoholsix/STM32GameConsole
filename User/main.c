@@ -8,6 +8,9 @@
 void FAST_CODE run(void);
 
 static uint16_t System_Timer = 0;		// 系统时钟计数器
+
+uint8_t System_10msTimer = 0;           // 系统 10ms 计数时钟，全局可调用
+uint8_t System_100msTimer = 0;          // 系统 100ms 计数时钟，全局可调用
 uint8_t System_SecTimer = 0;            // 系统 1s 计数时钟，全局可调用
 
 /// @brief 系统状态设置
@@ -42,6 +45,8 @@ void TIM2_IRQHandler(void)
     {
         /* 调度器时钟计数 */
         System_Timer++;
+        System_10msTimer = System_Timer / 10;
+        System_100msTimer = System_Timer / 100;
         if (System_Timer >= 1000)
         {
             System_Timer = 0;

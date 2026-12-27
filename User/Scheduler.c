@@ -9,6 +9,8 @@
 static uint8_t Scheduler_flag = 0;      // 状态机当前状态
 static uint8_t Scheduler_Last = 20;     // 状态机上态状态
 
+static uint8_t Scheduler_Timer = 0;     // 调度器时钟计数器
+
 /**
  * @brief   调度器状态机设置函数
  * @param flag  要置为的状态
@@ -31,19 +33,17 @@ void System_Init(void)
 void Scheduler_Init(void)
 {
     // 通过调度器时钟，页面停留三秒后退出
-    static uint8_t Init_Count = 0;
+    static uint8_t Count = 128;
     OLED_Clear();
-    while (Init_Count < 3)
+    while (System_SecTimer < 3)
+    // for (;;)
     {
-        if (System_SecTimer == 1)
-        {
-            Init_Count++;
-            System_SecTimer = 0;
-        }
-
-        OLED_Printf(0, 0, OLED_8X16, "Hello world!");
-        OLED_Printf(0, 16, OLED_8X16,"Timer:%03d", System_SecTimer);
-        OLED_Printf(0, 32, OLED_8X16,"Count:%03d", Init_Count);
+        OLED_Printf(0,  6, OLED_8X16, "____ 乔汪洋 ____");
+        OLED_Printf(0, 44, OLED_8X16, "|______________|");
+        OLED_Printf(0, 25, OLED_8X16, "##   WELCOME  ##");
+        OLED_Printf(8, 40, OLED_8X16, "     GAME     ");
+        OLED_Printf(0, 60, OLED_6X8, "######################");  // 进度条动画
+        OLED_Printf(Count, 60, OLED_6X8, "                      ");
         OLED_Update();
     
         // 调度器初始化时，长按 OK 键，进入 Test 测试页面
@@ -51,6 +51,7 @@ void Scheduler_Init(void)
         {
             Scheduler_flag = S_Test;
         }
+        Count--;
     }
 }
 
